@@ -7,6 +7,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       - name: Check out the repository
@@ -20,7 +23,7 @@ jobs:
           cache: maven
 
       - name: Build and run the tests
-        run: ./mvnw clean test
+        run: ./mvnw -B clean test
 
       - name: Run PIT mutation testing
         run: ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
