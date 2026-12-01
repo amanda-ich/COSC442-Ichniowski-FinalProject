@@ -23,13 +23,13 @@ jobs:
           cache: maven
 
       - name: Build and run the tests
-        run: ./mvnw -B clean test
+        run: bash ./mvnw -B clean test
 
       - name: Run PIT mutation testing
-        run: ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
+        run: bash ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
 
       - name: Run SpotBugs analysis
-        run: ./mvnw spotbugs:spotbugs
+        run: bash ./mvnw spotbugs:spotbugs
 
       - name: Upload PIT report
         if: always()
