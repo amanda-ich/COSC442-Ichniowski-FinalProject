@@ -45,6 +45,28 @@ every push and pull request.
 
 The first run takes a minute or two while dependencies download.
 
+## DSpot test amplifier
+
+```bash
+.\mvnw.cmd test-compile                           # Project compilation
+.\mvnw.cmd dependency:build-classpath '-Dmdep.outputFile=target/dspot-deps.txt' '-Dmdep.includeScope=test' -q                # Build dependency classpath
+
+$deps = (Get-Content "target\dspot-deps.txt" -Raw).Trim()
+$fullClasspath = "C:\SoftwareTestingFinal\HallsOf7800\target\classes;C:\SoftwareTestingFinal\HallsOf7800\target\test-classes;$deps"
+$dspotJar = Join-Path $env:USERPROFILE "Downloads\dspot-source\dspot\target\dspot-3.2.1-SNAPSHOT-jar-with-dependencies.jar"
+java -jar $dspotJar `
+  --absolute-path-to-project-root "C:\SoftwareTestingFinal\HallsOf7800" `
+  --maven-home $env:MAVEN_HOME `
+  --full-classpath $fullClasspath `
+  --pit-version 1.30.1 `
+  --gregor-mode `
+  --test edu.towson.cosc442.halls7800.[Folder].[TestFileName] `
+  --test-selector PitMutantScoreSelector `
+  --pit-filter-classes-to-keep "edu.towson.cosc442.halls7800.[Folder].[FileName]" `
+  --output-path "target/dspot/generated" `
+  --verbose
+```
+
 ## Seeds, saves and replays
 
 Every run is generated from a **seed**, shown in the side panel and on the end-of-run screen. The
