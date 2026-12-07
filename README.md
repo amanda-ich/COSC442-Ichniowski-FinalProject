@@ -48,16 +48,24 @@ The first run takes a minute or two while dependencies download.
 ## DSpot test amplifier
 
 ```bash
-.\mvnw.cmd test-compile                           # Project compilation
-.\mvnw.cmd dependency:build-classpath '-Dmdep.outputFile=target/dspot-deps.txt' '-Dmdep.includeScope=test' -q                # Build dependency classpath
+.\mvnw.cmd clean test-compile
+.\mvnw.cmd dependency:build-classpath '-Dmdep.outputFile=target/dspot-deps.txt' '-Dmdep.includeScope=test' -q
 
+$projectRoot = (Get-Location).Path
 $deps = (Get-Content "target\dspot-deps.txt" -Raw).Trim()
-$fullClasspath = "C:\SoftwareTestingFinal\HallsOf7800\target\classes;C:\SoftwareTestingFinal\HallsOf7800\target\test-classes;$deps"
+$fullClasspath = "$projectRoot\target\classes;$projectRoot\target\test-classes;$deps"
 $dspotJar = Join-Path $env:USERPROFILE "Downloads\dspot-source\dspot\target\dspot-3.2.1-SNAPSHOT-jar-with-dependencies.jar"
+
+# MAVEN_HOME is not set by the Maven Wrapper. Find the cached Maven distribution used by the wrapper.
+$mavenHome = Get-ChildItem "$env:USERPROFILE\.m2\wrapper\dists" -Directory -Recurse |
+  Where-Object { Test-Path (Join-Path $_.FullName "bin\mvn.cmd") } |
+  Sort-Object FullName -Descending |
+  Select-Object -First 1 -ExpandProperty FullName
+
 java -jar $dspotJar `
-  --absolute-path-to-project-root "C:\SoftwareTestingFinal\HallsOf7800" `
-  --maven-home $env:MAVEN_HOME `
-  --full-classpath $fullClasspath `
+  --absolute-path-to-project-root "$projectRoot" `
+  --maven-home "$mavenHome" `
+  --full-classpath "$fullClasspath" `
   --pit-version 1.30.1 `
   --gregor-mode `
   --test edu.towson.cosc442.halls7800.[Folder].[TestFileName] `

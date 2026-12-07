@@ -3,6 +3,8 @@ package edu.towson.cosc442.halls7800.combat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.Assertions;
+
 import edu.towson.cosc442.halls7800.entity.Monster;
 import edu.towson.cosc442.halls7800.entity.MonsterType;
 import edu.towson.cosc442.halls7800.entity.Player;
@@ -22,8 +24,17 @@ class CombatResolverTest {
 
         AttackResult result = CombatResolver.resolve(player, goblin, player.meleeAttack(), rng);
 
-        assertTrue(result.hit());
-        assertEquals(3, result.damage());
-        assertEquals(MonsterType.OFF_BY_ONE_GOBLIN.maxHp() - 3, goblin.hp());
+        Assertions.assertEquals("AttackResult[hit=true, critical=false, damage=3, absorbed=0, immune=false, killed=false, inflicted=null]", ((AttackResult) (result)).toString());
+        Assertions.assertEquals(-1641110083, ((int) (((AttackResult) (result)).hashCode())));
+        boolean test1 = result.hit();
+        Assertions.assertTrue(test1);
+        int test2 = result.damage();
+        Assertions.assertEquals(3, ((int) (test2)));
+        int test3 = goblin.hp();
+        Assertions.assertEquals(6, ((int) (test3)));
+        Assertions.assertEquals("AttackResult[hit=true, critical=false, damage=3, absorbed=0, immune=false, killed=false, inflicted=null]", ((AttackResult) (result)).toString());
+        Assertions.assertEquals(-1641110083, ((int) (((AttackResult) (result)).hashCode())));
+        Assertions.assertTrue(test1);
+        Assertions.assertEquals(3, ((int) (test2)));
     }
 }
