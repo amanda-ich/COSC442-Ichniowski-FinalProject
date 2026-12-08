@@ -7,6 +7,28 @@ import org.junit.jupiter.api.Test;
 
 class DungeonGeneratorTest {
 
+    @org.junit.jupiter.api.Test
+    void rejectsHandDrawnAndOutOfRangeDepths() {
+        DungeonGenerator generator = new DungeonGenerator();
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> generator.generate(0, 1L, true));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> generator.generate(10, 1L, true));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> generator.generate(-1, 1L, true));
+    }
+
+    @org.junit.jupiter.api.Test
+    void generatedFloorRecordsAttemptsAndHasValidStairs() {
+        DungeonGenerator generator = new DungeonGenerator();
+        Floor floor = generator.generate(3, 98765L, true);
+        org.junit.jupiter.api.Assertions.assertTrue(generator.lastAttempts() >= 1);
+        org.junit.jupiter.api.Assertions.assertTrue(generator.lastAttempts() <= DungeonGenerator.MAX_ATTEMPTS);
+        org.junit.jupiter.api.Assertions.assertNotNull(floor.entrance());
+        org.junit.jupiter.api.Assertions.assertNotNull(floor.exit());
+        org.junit.jupiter.api.Assertions.assertEquals(3, floor.depth());
+    }
+
     @Test
     void sameSeedProducesSameFloor() {
         Floor first = new DungeonGenerator().generate(3, 12345L, true);
