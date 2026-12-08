@@ -11,6 +11,7 @@ import edu.towson.cosc442.halls7800.item.Identification;
 import edu.towson.cosc442.halls7800.item.ItemGenerator;
 import edu.towson.cosc442.halls7800.item.Potion;
 import edu.towson.cosc442.halls7800.item.QuestItem;
+import edu.towson.cosc442.halls7800.item.Weapon;
 import edu.towson.cosc442.halls7800.util.SplitMixRng;
 import edu.towson.cosc442.halls7800.world.Position;
 import org.junit.jupiter.api.BeforeEach;
@@ -53,6 +54,42 @@ class ShopTest {
         assertEquals(stockSize - 1, shop.stock().size());
         assertTrue(player.inventory().contains(potion));
         assertTrue(identification.isKnown(potion.kind()));
+    }
+
+    @Test
+    void fullPackRejectsPurchaseWithoutChargingOrRemovingStock() {
+        fillPackWithWeapons();
+        player.addGold(1000);
+        Potion potion = (Potion) shop.stock().get(0);
+        int gold = player.gold();
+
+        String message = shop.buy(0, player, identification);
+
+        assertTrue(message.contains("pack's full"));
+        assertEquals(gold, player.gold());
+        assertEquals(potion, shop.stock().get(0));
+        assertEquals(12, shop.stock().size());
+        assertFalse(player.inventory().contains(potion));
+        assertFalse(identification.isKnown(potion.kind()));
+    }
+
+    @Test
+    void fullPackCanStillBuyItemThatStacks() {
+        Potion existing = new Potion(Potion.Kind.HEALING, 1);
+        player.inventory().add(existing);
+        while (player.inventory().size() < player.inventory().capacity()) {
+            player.inventory().add(new Weapon(Weapon.Kind.DAGGER, 0, true));
+        }
+        player.addGold(1000);
+        Potion stocked = (Potion) shop.stock().get(0);
+        int gold = player.gold();
+
+        String message = shop.buy(0, player, identification);
+
+        assertTrue(message.contains("You buy"));
+        assertEquals(gold - Shop.buyPrice(stocked), player.gold());
+        assertEquals(2, existing.quantity());
+        assertFalse(shop.stock().contains(stocked));
     }
 
     @Test
@@ -100,5 +137,11 @@ class ShopTest {
         assertEquals(potion.value() * 2 * Shop.SELL_PERCENT / 100, Shop.sellPrice(potion));
         assertTrue(Shop.label(potion).startsWith("potion"));
         assertTrue(Shop.label(new QuestItem(QuestItem.Kind.DIPLOMA, 1)).contains("Diploma"));
+    }
+
+    private void fillPackWithWeapons() {
+        for (int i = 0; i < player.inventory().capacity(); i++) {
+            assertTrue(player.inventory().add(new Weapon(Weapon.Kind.DAGGER, i, true)));
+        }
     }
 }
