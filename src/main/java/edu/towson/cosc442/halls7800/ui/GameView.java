@@ -34,6 +34,7 @@ import edu.towson.cosc442.halls7800.engine.MessageLog;
 import edu.towson.cosc442.halls7800.world.FloorView;
 import edu.towson.cosc442.halls7800.world.Position;
 import edu.towson.cosc442.halls7800.world.Zone;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.geometry.Insets;
@@ -116,6 +117,8 @@ public class GameView extends BorderPane implements Screen {
      * @param listener receives requests to leave the game screen
      * @param audio plays music and sound effects
      */
+    @SuppressFBWarnings(value = "EI_EXPOSE_REP2",
+            justification = "The view must retain the live session to render and submit player actions.")
     public GameView(GameSession session, Listener listener, AudioPlayer audio) {
         this.session = session;
         this.listener = listener;

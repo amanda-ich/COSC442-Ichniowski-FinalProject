@@ -93,13 +93,13 @@ public class TitleScreen implements Screen {
     public TitleScreen(Actions actions, String name, Difficulty difficulty, boolean hasSave,
                        HighScoreTable scores, Set<Achievement> achievements, LifetimeStats lifetime,
                        int highlightRank, String notice) {
-        this.achievements = achievements;
+        this.achievements = Set.copyOf(achievements);
         this.lifetime = lifetime;
         this.actions = actions;
         this.name = name;
         this.difficulty = difficulty;
         this.hasSave = hasSave;
-        this.scores = scores;
+        this.scores = HighScoreTable.parse(scores.toText());
         this.highlightRank = highlightRank;
         this.notice = notice;
         this.showScores = highlightRank > 0;

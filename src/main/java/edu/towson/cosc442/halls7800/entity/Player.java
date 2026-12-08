@@ -2,6 +2,7 @@ package edu.towson.cosc442.halls7800.entity;
 
 import edu.towson.cosc442.halls7800.combat.AttackProfile;
 import edu.towson.cosc442.halls7800.engine.GameSession;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import edu.towson.cosc442.halls7800.item.Armor;
 import edu.towson.cosc442.halls7800.item.Inventory;
 import edu.towson.cosc442.halls7800.item.Weapon;
@@ -173,6 +174,8 @@ public class Player extends Creature {
      *
      * @param weapon a weapon in the pack, or {@code null} to fight unarmed
      */
+    @SuppressFBWarnings(value = "EI_EXPOSE_REP2",
+            justification = "Equipped weapons must remain the same objects held in the inventory.")
     public void setWeapon(Weapon weapon) {
         if (weapon != null && !inventory.contains(weapon)) {
             throw new IllegalArgumentException("Weapon must be in the pack");
@@ -185,6 +188,8 @@ public class Player extends Creature {
      *
      * @param armor armor in the pack, or {@code null}
      */
+    @SuppressFBWarnings(value = "EI_EXPOSE_REP2",
+            justification = "Equipped armor must remain the same object held in the inventory.")
     public void setWornArmor(Armor armor) {
         if (armor != null && !inventory.contains(armor)) {
             throw new IllegalArgumentException("Armor must be in the pack");

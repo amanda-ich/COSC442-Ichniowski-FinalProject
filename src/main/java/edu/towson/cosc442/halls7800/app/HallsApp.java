@@ -39,7 +39,6 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
 
     private final SaveStore store = SaveStore.standard();
     private final AudioPlayer audio = new AudioPlayer();
-    private Stage stage;
     private Scene scene;
     private Screen screen;
     private GameSession current;
@@ -49,7 +48,6 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
 
     @Override
     public void start(Stage primaryStage) {
-        this.stage = primaryStage;
         this.seedArgument = getParameters().getNamed().get("seed");
         showTitle(0, null);
         scene = new Scene(screen.root(), 1024, 640);
@@ -63,12 +61,12 @@ public class HallsApp extends Application implements TitleScreen.Actions, GameVi
             e.consume();
         });
         scene.addEventHandler(KeyEvent.KEY_TYPED, e -> screen.keyTyped(e.getCharacter()));
-        stage.setTitle("The Halls of 7800");
-        stage.setScene(scene);
-        stage.setMinWidth(640);
-        stage.setMinHeight(480);
-        stage.setOnCloseRequest(e -> saveIfInProgress());
-        stage.show();
+        primaryStage.setTitle("The Halls of 7800");
+        primaryStage.setScene(scene);
+        primaryStage.setMinWidth(640);
+        primaryStage.setMinHeight(480);
+        primaryStage.setOnCloseRequest(e -> saveIfInProgress());
+        primaryStage.show();
     }
 
     // ----- title screen actions -----
